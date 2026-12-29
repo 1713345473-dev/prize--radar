@@ -1,10 +1,20 @@
 // Generated file, DON'T EDIT IT
 package "tang/prize_radar"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
 pub fn expected_per_hour(Int32, Int32, Int32) -> Int32
 
 pub fn grade(Int32) -> String
+
+pub fn parse_csv(String) -> Array[Competition]
+
+pub fn rank(Array[Competition]) -> Array[Competition]
+
+pub fn report(Array[Competition]) -> String
 
 pub fn score(Int32, Int32, Int32, Int32, Bool, Bool) -> Int32
 
@@ -13,6 +23,18 @@ pub fn verdict(Int32, Int32, Int32, Int32, Bool, Bool) -> String
 // Errors
 
 // Types and methods
+#derive(@debug.Debug)
+pub(all) struct Competition {
+  name : String
+  prize_yuan : Int32
+  win_prob_percent : Int32
+  hours : Int32
+  days_left : Int32
+  online : Bool
+  solo : Bool
+}
+pub fn Competition::expected_per_hour(Self) -> Int32
+pub fn Competition::score(Self) -> Int32
 
 // Type aliases
 
