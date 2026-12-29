@@ -1,0 +1,5 @@
+import {
+  "tang/prize_radar" @lib,
+}
+
+pkgtype(kind: "executable")
