@@ -6,15 +6,25 @@ import {
 }
 
 // Values
+pub fn days_until(String, String) -> Int32?
+
+pub fn default_weights() -> Weights
+
 pub fn expected_per_hour(Int32, Int32, Int32) -> Int32
 
 pub fn grade(Int32) -> String
 
 pub fn parse_csv(String) -> Array[Competition]
 
+pub fn parse_csv_with_deadlines(String, String) -> Array[Competition]
+
 pub fn rank(Array[Competition]) -> Array[Competition]
 
+pub fn rank_with(Array[Competition], Weights) -> Array[Competition]
+
 pub fn report(Array[Competition]) -> String
+
+pub fn report_with(Array[Competition], Weights) -> String
 
 pub fn score(Int32, Int32, Int32, Int32, Bool, Bool) -> Int32
 
@@ -35,6 +45,15 @@ pub(all) struct Competition {
 }
 pub fn Competition::expected_per_hour(Self) -> Int32
 pub fn Competition::score(Self) -> Int32
+pub fn Competition::score_with(Self, Weights) -> Int32
+
+#derive(@debug.Debug)
+pub(all) struct Weights {
+  ev : Int32
+  time : Int32
+  online : Int32
+  solo : Int32
+}
 
 // Type aliases
 
