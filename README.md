@@ -32,6 +32,33 @@ Yichun AIGC poster prize,1500,10,6,5,1,1
 库 API：`parse_csv` 解析清单，`rank` 按分数降序排序（同分按期望时薪），
 `report` 生成排名表。完整示例数据见 `examples/competitions.csv`。
 
+
+## v3：截止日期自动算天数 + 评分权重可配置
+
+不用再手数「距截止还有几天」：CSV 第五列直接写截止日期，
+导入时按给定 `today` 自动计算剩余天数（闰年校验，已过截止按 0 天计）：
+
+```csv
+name,prize,prob,hours,deadline,online,solo
+Yichun AIGC video prize,5000,8,25,2027-01-03,1,1
+Guangyuyuan AI short video prize,8000,8,15,2027-03-01,1,1
+```
+
+库 API：`parse_csv_with_deadlines(content, today)`、`days_until(today, deadline)`。
+示例数据见 `examples/competitions-deadlines.csv`。
+
+评分权重也可按自己的情况调整。默认权重期望值 50 / 时间 20 / 线上 15 / 个人 15；
+只能参加线上个人赛的人可以把线上与个人权重调高：
+
+```moonbit nocheck
+let access_first : Weights = { ev: 30, time: 10, online: 30, solo: 30 }
+let ranked = rank_with(comps, access_first)
+println(report_with(comps, access_first))
+```
+
+`score_with` / `rank_with` / `report_with` 与默认版同布局、同临近截止警告；
+权重合计保持 100 时分数仍在 0–100 区间。
+
 ## 运行
 
 ```bash
@@ -54,6 +81,25 @@ Imported 7 competitions, ranked by expected value:
 | 5 | Build on SGLang hackathon | 55 | B | 26 | 16 |
 | 6 | Headline global hackathon | 40 | C | 16 | 10 |
 | 7 | Tianchi Zhihu table challenge | 40 | C | 15 | 2 ⚠ 临近截止 |
+
+With deadline dates (today = 2026-12-30):
+
+| Rank | Competition | Score | Grade | Expected yuan/hour | Days left |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Guangyuyuan AI short video prize | 70 | A | 42 | 61 |
+| 2 | Yichun AIGC video prize | 48 | C | 16 | 4 |
+
+Same list, online/solo-first weights (ev30/time10/online30/solo30):
+
+| Rank | Competition | Score | Grade | Expected yuan/hour | Days left |
+| --- | --- | --- | --- | --- | --- |
+| 1 | MoonBit completion prize | 88 | S | 50 | 20 |
+| 2 | Guangyuyuan AI short video prize | 82 | A | 42 | 60 |
+| 3 | Yichun AIGC poster prize | 76 | A | 25 | 5 |
+| 4 | Baidu AI creation league | 76 | A | 12 | 27 |
+| 5 | Tianchi Zhihu table challenge | 66 | B | 15 | 2 ⚠ 临近截止 |
+| 6 | Build on SGLang hackathon | 52 | B | 26 | 16 |
+| 7 | Headline global hackathon | 43 | C | 16 | 10 |
 ```
 
 完成奖型比赛（500 元、高胜率）排在 10 万头条大奖之前——
